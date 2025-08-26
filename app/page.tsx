@@ -1,11 +1,7 @@
-"use client";
-
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useVersions } from "@/hooks/useGame";
+import MemberCard from "@/components/home/member-card";
+import VersionSelect from "@/components/home/version-select";
 
 export default function Home() {
-  const { data: getVersionResponse, isLoading } = useVersions();
-  const versions = getVersionResponse?.results || [];
   return (
     <>
       <section className="container mx-auto px-4 py-16 text-center">
@@ -14,19 +10,18 @@ export default function Home() {
           Plan, strategize, and optimize your Pokémon team for any game. Choose your adventure and start building the
           ultimate team today.
         </p>
-        <div className="flex justify-center">
-          <Select>
-            <SelectTrigger className="w-[180px]" disabled={isLoading}>
-              <SelectValue placeholder="Select game version" />
-            </SelectTrigger>
-            <SelectContent>
-              {versions.map((version) => (
-                <SelectItem key={version.name} value={version.name}>
-                  {version.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="flex justify-center mb-12">
+          <VersionSelect />
+        </div>
+        <div
+          className="grid justify-center gap-4"
+          style={{
+            gridTemplateColumns: "repeat(auto-fit, minmax(230px, max-content))",
+          }}
+        >
+          {Array.from(Array(6).keys()).map((index) => (
+            <MemberCard key={index} index={index} />
+          ))}
         </div>
       </section>
     </>
